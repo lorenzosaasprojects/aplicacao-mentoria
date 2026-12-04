@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Aplicação · Mentoria Founder Mode™ | Lorenzo Constantini</title>
+<meta name="description" content="Aplicação privada para a Mentoria Founder Mode™ de Lorenzo Constantini. 3 fontes de renda recorrente sem gastar com anúncios, inclusive em dólar. Leva menos de 2 minutos." />
+<meta property="og:title" content="Aplicação · Mentoria Founder Mode™" />
+<meta property="og:description" content="Mentoria Founder Mode™: 3 fontes de renda recorrente sem gastar com anúncios, inclusive em dólar. Aplique em menos de 2 minutos." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="https://founder-mode-apply.lovable.app/__l5e/assets-v1/f6cfa637-ece6-4370-b279-21319c2b769d/bg1.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://founder-mode-apply.lovable.app/__l5e/assets-v1/f6cfa637-ece6-4370-b279-21319c2b769d/bg1.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root { --gold:#C4A24D; }
+  *,*::before,*::after{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:Inter,ui-sans-serif,system-ui,sans-serif;
+    background:#0a0a0a;color:#fff;min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  .grid-bg{
+    position:fixed;inset:0;z-index:-10;background-color:#0a0a0a;
+    background-image:linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px);
+    background-size:40px 40px;
+  }
+  .bg-photo{
+    position:fixed;inset:0;z-index:-10;width:100%;height:100%;
+    object-fit:cover;object-position:center top;opacity:0;
+    transition:opacity .8s ease;
+  }
+  @media (min-width:640px){ .bg-photo{object-position:center;} }
+  .overlay{position:fixed;inset:0;z-index:0;background:rgba(0,0,0,0.55);}
+  main{
+    position:relative;z-index:10;margin:0 auto;display:flex;flex-direction:column;
+    min-height:100vh;width:100%;max-width:520px;padding:24px 20px;
+  }
+  .logo{text-align:center;font-size:18px;font-weight:700;letter-spacing:.03em;color:#fff;}
+  .progress{margin-top:16px;height:2px;width:100%;background:rgba(255,255,255,0.1);}
+  .progress > div{height:100%;background:var(--gold);width:0;transition:width .4s ease;}
+  .topbar{position:relative;}
+  .back{
+    position:absolute;left:0;top:4px;background:none;border:0;cursor:pointer;
+    font:inherit;font-size:14px;color:rgba(255,255,255,0.5);transition:color .2s;
+  }
+  .back:hover{color:rgba(255,255,255,0.8);}
+  .panel{
+    display:flex;flex:1;flex-direction:column;justify-content:center;padding:40px 0;
+    transition:opacity .3s ease,transform .3s ease;
+  }
+  .panel.hidden-step{opacity:0;transform:translateY(12px);}
+  h1.q{font-size:22px;line-height:1.35;font-weight:700;margin:0;}
+  @media (min-width:640px){ h1.q{font-size:26px;} }
+  .qwrap{margin-bottom:28px;}
+  .sub{margin:8px 0 0;font-size:14px;color:rgba(255,255,255,0.5);}
+  .options{display:flex;flex-direction:column;gap:12px;}
+  .opt{
+    width:100%;border-radius:12px;border:1px solid rgba(255,255,255,0.15);
+    background:rgba(255,255,255,0.06);color:#fff;font:inherit;font-size:15px;
+    padding:16px 20px;text-align:left;cursor:pointer;transition:all .2s;
+  }
+  .opt:hover{border-color:var(--gold);background:rgba(196,162,77,0.1);}
+  .opt.selected{border-color:var(--gold);background:rgba(196,162,77,0.15);}
+  .gold{
+    width:100%;border:0;border-radius:12px;background:var(--gold);color:#000;
+    font:inherit;font-weight:700;text-transform:uppercase;letter-spacing:.05em;
+    font-size:14px;padding:16px 32px;cursor:pointer;transition:opacity .2s;
+  }
+  .gold.large{font-size:15px;padding:18px 48px;}
+  .gold:disabled{opacity:.4;cursor:not-allowed;}
+  .gold:not(:disabled):hover{opacity:.9;}
+  @media (min-width:640px){ .gold{width:auto;} .btnrow{display:flex;} }
+  .btnrow{margin-top:24px;}
+  input[type=text],input[type=tel],textarea{
+    width:100%;border-radius:12px;border:1px solid rgba(255,255,255,0.2);
+    background:rgba(255,255,255,0.08);color:#fff;font:inherit;font-size:16px;
+    padding:16px;outline:none;
+  }
+  input::placeholder,textarea::placeholder{color:rgba(255,255,255,0.4);}
+  input:focus,textarea:focus{border-color:var(--gold);}
+  textarea{min-height:120px;resize:vertical;}
+  .center{
+    display:flex;min-height:calc(100vh - 48px);flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;
+  }
+  .intro{
+    margin-top:40px;max-width:520px;white-space:pre-line;font-size:16px;
+    line-height:1.75;color:rgba(255,255,255,0.8);
+  }
+  .hero{margin-top:32px;font-size:26px;font-weight:700;}
+  .hint{margin-top:16px;font-size:13px;color:rgba(255,255,255,0.35);}
+  .erro{
+    margin-top:20px;border-radius:12px;border:1px solid rgba(239,68,68,0.4);
+    background:rgba(239,68,68,0.15);padding:12px 16px;font-size:14px;color:#fecaca;
+  }
+  .spinner{
+    display:inline-block;height:16px;width:16px;border-radius:9999px;
+    border:2px solid rgba(0,0,0,0.3);border-top-color:#000;vertical-align:-3px;
+    margin-right:8px;animation:spin 1s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .done-text{
+    margin-top:16px;max-width:400px;white-space:pre-line;font-size:16px;
+    line-height:1.6;color:rgba(255,255,255,0.7);
+  }
+  .invest{margin-top:28px;}
+  .invest h2{margin:0;font-size:18px;font-weight:700;color:#fff;}
+  .invest .price{margin:8px 0 0;font-size:26px;font-weight:700;color:var(--gold);}
+  .invest .cond{margin:4px 0 0;font-size:14px;color:rgba(255,255,255,0.8);}
+  .invest .note{margin:16px 0 0;font-size:14px;line-height:1.6;color:rgba(255,255,255,0.8);}
+  .consent{
+    position:relative;display:flex;align-items:center;gap:16px;min-height:72px;
+    margin-top:16px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;
+    border-radius:12px;border:1px solid rgba(255,255,255,0.15);
+    background:rgba(255,255,255,0.06);padding:16px 20px;transition:all .2s;
+  }
+  .consent:hover{border-color:rgba(196,162,77,0.7);background:rgba(196,162,77,0.08);}
+  .consent.on{border-color:var(--gold);background:rgba(196,162,77,0.15);}
+  .consent input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;}
+  .box{
+    display:grid;place-items:center;flex:0 0 auto;width:32px;height:32px;border-radius:8px;
+    border:2px solid rgba(255,255,255,0.3);background:rgba(255,255,255,0.08);transition:all .2s;
+  }
+  .consent.on .box{border-color:var(--gold);background:var(--gold);box-shadow:0 0 18px -4px var(--gold);}
+  .box svg{
+    width:18px;height:18px;fill:none;stroke:#000;stroke-width:3.5;
+    stroke-linecap:round;stroke-linejoin:round;transition:all .2s;
+    transform:scale(.5);opacity:0;
+  }
+  .consent.on .box svg{transform:scale(1);opacity:1;}
+  .consent input:focus-visible + .box{outline:2px solid var(--gold);outline-offset:2px;}
+  .consent .txt{min-width:0;font-size:15px;line-height:1.6;color:#fff;}
+  @media (min-width:640px){ .consent .txt{font-size:16px;} }
+  .hidden{display:none !important;}
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+<img class="bg-photo" id="bg0" alt="" aria-hidden="true" src="https://founder-mode-apply.lovable.app/__l5e/assets-v1/f6cfa637-ece6-4370-b279-21319c2b769d/bg1.jpg" />
+<img class="bg-photo" id="bg1" alt="" aria-hidden="true" src="https://founder-mode-apply.lovable.app/__l5e/assets-v1/ea92116e-a6bf-4fc6-b831-553ea7d12467/bg2.jpg" />
+<img class="bg-photo" id="bg2" alt="" aria-hidden="true" src="https://founder-mode-apply.lovable.app/__l5e/assets-v1/e0e8aa15-693b-42d1-9449-e9ccfb9af126/bg3.jpg" />
+<div class="overlay"></div>
+
+<main>
+  <!-- Boas-vindas -->
+  <section id="welcome" class="center">
+    <div class="logo">FOUNDER MODE™</div>
+    <p class="intro">Esta é uma aplicação privada para a Mentoria Founder Mode™.
+
+Aprenda a construir 3 fontes de renda recorrente, sem gastar com anúncios, inclusive em dólar.
+
+Não garanto vaga.
+
+Só avançam aqueles que realmente fazem sentido para o próximo ciclo.
+
+Suas respostas vão determinar se você será considerado.</p>
+    <h1 class="hero">Pronto para aplicar?</h1>
+    <div class="btnrow" style="margin-top:28px;width:100%;">
+      <button class="gold large" id="start">Quero aplicar →</button>
+    </div>
+    <p class="hint">Leva menos de 2 minutos</p>
+  </section>
+
+  <!-- Steps -->
+  <div id="form" class="hidden" style="display:flex;flex-direction:column;flex:1;">
+    <div class="topbar">
+      <button class="back" id="back">← Voltar</button>
+      <div class="logo">FOUNDER MODE™</div>
+      <div class="progress"><div id="bar"></div></div>
+    </div>
+    <div class="panel" id="panel"></div>
+  </div>
+
+  <!-- Confirmação -->
+  <section id="done" class="center hidden">
+    <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <circle cx="32" cy="32" r="30" fill="#16a34a" fill-opacity="0.18" stroke="#16a34a" stroke-width="2" />
+      <path d="M20 33.5l8.5 8.5L45 24" stroke="#22c55e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+    <h1 class="hero" style="margin-top:24px;">Aplicação enviada!</h1>
+    <p class="done-text">Em breve você vai receber uma mensagem pelo WhatsApp.
+
+Não é garantido que você avance — mas se fizer sentido, eu te contato pessoalmente.</p>
+  </section>
+</main>
+
+<script>
+(function () {
+  var SUPABASE_URL = "https://jfmcwyficvkdrmrpvonk.supabase.co";
+  var SUPABASE_KEY = "sb_publishable_iZIsWJl3VbCA1P2-dY4dow_UEdGd7M1";
+  var TOTAL = 13;
+  var STORAGE_KEY = "founder-mode-aplicacao";
+  var PRICE = "R$ 1.497,00";
+  var INSTALLMENTS = 12;
+
+  var EMPTY = {
+    nome: "", whatsapp: "", instagram: "", momento_atual: "", renda_mensal: "",
+    experiencia_digital: "", caixa_disponivel: "", ja_tentou_digital: [],
+    maior_obstaculo: "", meta_renda: "", comprometimento: "", mensagem_final: ""
+  };
+
+  var state = { step: 0, answers: Object.assign({}, EMPTY), accepted: false, sending: false, erro: false, done: false };
+
+  try {
+    var raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      var parsed = JSON.parse(raw);
+      state.answers = Object.assign({}, EMPTY, parsed.answers || {});
+      state.step = parsed.step || 0;
+    }
+  } catch (e) {}
+
+  function save() {
+    if (state.done) return;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ step: state.step, answers: state.answers }));
+  }
+
+  function maskPhone(value) {
+    var d = value.replace(/\D/g, "").slice(0, 11);
+    if (d.length <= 2) return d.length ? "(" + d : "";
+    if (d.length <= 6) return "(" + d.slice(0, 2) + ") " + d.slice(2);
+    if (d.length <= 10) return "(" + d.slice(0, 2) + ") " + d.slice(2, 6) + "-" + d.slice(6);
+    return "(" + d.slice(0, 2) + ") " + d.slice(2, 7) + "-" + d.slice(7);
+  }
+
+  var welcome = document.getElementById("welcome");
+  var formEl = document.getElementById("form");
+  var doneEl = document.getElementById("done");
+  var panel = document.getElementById("panel");
+  var bar = document.getElementById("bar");
+  var bgs = [document.getElementById("bg0"), document.getElementById("bg1"), document.getElementById("bg2")];
+
+  function setBg() {
+    var i = state.step <= 4 ? 0 : state.step <= 8 ? 1 : 2;
+    bgs.forEach(function (el, k) { el.style.opacity = k === i ? "1" : "0"; });
+  }
+
+  function go(next) {
+    panel.classList.add("hidden-step");
+    setTimeout(function () {
+      state.step = Math.max(0, Math.min(TOTAL, next));
+      state.erro = false;
+      save();
+      render();
+      panel.classList.remove("hidden-step");
+      window.scrollTo({ top: 0 });
+    }, 150);
+  }
+
+  function set(key, value) { state.answers[key] = value; save(); }
+  function pick(key, value) { set(key, value); go(state.step + 1); }
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function question(title, subtitle) {
+    var w = el("div", "qwrap");
+    w.appendChild(el("h1", "q", title));
+    if (subtitle) w.appendChild(el("p", "sub", subtitle));
+    return w;
+  }
+
+  function optionList(key, list, multi) {
+    var wrap = el("div", "options");
+    list.forEach(function (o) {
+      var selected = multi ? state.answers[key].indexOf(o) !== -1 : state.answers[key] === o;
+      var b = el("button", "opt" + (selected ? " selected" : ""), o);
+      b.type = "button";
+      b.onclick = function () {
+        if (multi) {
+          var cur = state.answers[key];
+          set(key, cur.indexOf(o) !== -1 ? cur.filter(function (x) { return x !== o; }) : cur.concat([o]));
+          render();
+        } else {
+          pick(key, o);
+        }
+      };
+      wrap.appendChild(b);
+    });
+    return wrap;
+  }
+
+  function goldButton(label, disabled, onClick, large) {
+    var row = el("div", "btnrow");
+    var b = el("button", "gold" + (large ? " large" : ""));
+    b.type = "button";
+    b.textContent = label;
+    b.disabled = !!disabled;
+    b.onclick = onClick;
+    row.appendChild(b);
+    return row;
+  }
+
+  function textInput(key, placeholder, type, transform, nextStep, valid) {
+    var i = document.createElement("input");
+    i.type = type || "text";
+    if (type === "tel") i.inputMode = "tel";
+    i.value = state.answers[key];
+    i.placeholder = placeholder;
+    i.oninput = function () {
+      var v = transform ? transform(i.value) : i.value;
+      i.value = v;
+      set(key, v);
+      var btn = panel.querySelector(".gold");
+      if (btn) btn.disabled = !valid();
+    };
+    i.onkeydown = function (e) { if (e.key === "Enter" && valid()) go(nextStep); };
+    setTimeout(function () { i.focus(); }, 0);
+    return i;
+  }
+
+  function consentCard() {
+    var label = el("label", "consent" + (state.accepted ? " on" : ""));
+    var input = document.createElement("input");
+    input.type = "checkbox";
+    input.checked = state.accepted;
+    input.onchange = function () { state.accepted = input.checked; syncConfirm(); };
+    label.appendChild(input);
+
+    var box = el("span", "box");
+    box.setAttribute("aria-hidden", "true");
+    box.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>';
+    label.appendChild(box);
+
+    label.appendChild(el("span", "txt",
+      "Estou de acordo com o investimento de " + PRICE + ", em até " + INSTALLMENTS +
+      "x ou no Pix, e me comprometo a colocar os ensinamentos em prática."));
+
+    label.onclick = function (e) {
+      if (e.target === input) return;
+      e.preventDefault();
+      state.accepted = !state.accepted;
+      input.checked = state.accepted;
+      label.classList.toggle("on", state.accepted);
+      syncConfirm();
+    };
+    return label;
+  }
+
+  function syncConfirm() {
+    var btn = panel.querySelector("#confirm");
+    if (btn) btn.disabled = !state.accepted || state.sending;
+  }
+
+  function submit() {
+    if (!state.accepted || state.sending) return;
+    state.sending = true;
+    state.erro = false;
+    render();
+    var a = state.answers;
+    fetch(SUPABASE_URL + "/rest/v1/aplicacoes", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        apikey: SUPABASE_KEY,
+        Prefer: "return=minimal"
+      },
+      body: JSON.stringify({
+        status: "novo",
+        nome: a.nome.trim(),
+        whatsapp: a.whatsapp.trim(),
+        instagram: a.instagram.trim(),
+        momento_atual: a.momento_atual,
+        renda_mensal: a.renda_mensal,
+        experiencia_digital: a.experiencia_digital,
+        caixa_disponivel: a.caixa_disponivel,
+        ja_tentou_digital: a.ja_tentou_digital.join(", "),
+        maior_obstaculo: a.maior_obstaculo,
+        meta_renda: a.meta_renda,
+        comprometimento: a.comprometimento,
+        mensagem_final: a.mensagem_final.trim()
+      })
+    }).then(function (res) {
+      state.sending = false;
+      if (!res.ok) { state.erro = true; render(); return; }
+      localStorage.removeItem(STORAGE_KEY);
+      state.done = true;
+      render();
+    }).catch(function () {
+      state.sending = false;
+      state.erro = true;
+      render();
+    });
+  }
+
+  function buildStep() {
+    var a = state.answers, ok;
+    switch (state.step) {
+      case 1:
+        ok = function () { return a.nome.trim().length >= 3; };
+        panel.appendChild(question("Qual é o seu nome completo?"));
+        panel.appendChild(textInput("nome", "Seu nome", "text", null, 2, ok));
+        panel.appendChild(goldButton("Continuar →", !ok(), function () { go(2); }));
+        break;
+      case 2:
+        ok = function () { return a.whatsapp.replace(/\D/g, "").length >= 10; };
+        panel.appendChild(question("Seu WhatsApp (com DDD)"));
+        panel.appendChild(textInput("whatsapp", "(11) 99999-9999", "tel", maskPhone, 3, ok));
+        panel.appendChild(goldButton("Continuar →", !ok(), function () { go(3); }));
+        break;
+      case 3:
+        ok = function () { return a.instagram.replace(/^@/, "").trim().length >= 2; };
+        panel.appendChild(question("Seu @ do Instagram"));
+        panel.appendChild(textInput("instagram", "@lorenzoc.mkt", "text", function (v) {
+          v = v.replace(/\s/g, "");
+          return v.length === 0 ? "" : (v.charAt(0) === "@" ? v : "@" + v);
+        }, 4, ok));
+        panel.appendChild(goldButton("Continuar →", !ok(), function () { go(4); }));
+        break;
+      case 4:
+        panel.appendChild(question("Qual é o seu momento atual?"));
+        panel.appendChild(optionList("momento_atual", [
+          "Ainda não comecei no digital",
+          "CLT ou profissional liberal querendo sair",
+          "Já empreendo mas ainda não tenho renda recorrente",
+          "Tenho negócio digital mas não tenho ativo próprio",
+          "Já tenho negócio digital escalando"
+        ]));
+        break;
+      case 5:
+        panel.appendChild(question("Qual é a sua renda mensal hoje?"));
+        panel.appendChild(optionList("renda_mensal", [
+          "Abaixo de R$3k", "R$3k a R$7k", "R$7k a R$15k",
+          "R$15k a R$30k", "R$30k a R$100k", "Acima de R$100k"
+        ]));
+        break;
+      case 6:
+        panel.appendChild(question("Você já tentou criar alguma fonte de renda digital?", "Seja honesto. Isso não elimina ninguém."));
+        panel.appendChild(optionList("experiencia_digital", [
+          "Não, nunca tentei",
+          "Sim, mas não gerou resultado consistente",
+          "Sim, tenho algo rodando mas não é recorrente",
+          "Sim, tenho renda digital mas quero escalar com ativo próprio"
+        ]));
+        break;
+      case 7:
+        panel.appendChild(question("Quanto você tem disponível para investir nos próximos 30 dias?", "É só pra eu te encaminhar para o caminho certo."));
+        panel.appendChild(optionList("caixa_disponivel", [
+          "Menos de R$1k", "R$1k a R$3k", "R$3k a R$7k", "R$7k a R$15k", "Acima de R$15k"
+        ]));
+        break;
+      case 8:
+        panel.appendChild(question("O que você já tentou ou já faz no digital?", "Pode selecionar mais de uma."));
+        panel.appendChild(optionList("ja_tentou_digital", [
+          "Infoproduto / curso online",
+          "Afiliado",
+          "Serviço / agência / freelance",
+          "E-commerce / dropshipping",
+          "Tráfego pago para outros",
+          "Nunca tentei nada ainda",
+          "Criação de apps (já conheço o modelo)"
+        ], true));
+        panel.appendChild(goldButton("Continuar →", a.ja_tentou_digital.length === 0, function () { go(9); }));
+        break;
+      case 9:
+        panel.appendChild(question("Qual é o seu maior obstáculo hoje?"));
+        panel.appendChild(optionList("maior_obstaculo", [
+          "Não sei por onde começar",
+          "Tenho ideia mas não sei como executar",
+          "Já comecei mas travei na execução",
+          "Falta de tempo — ainda estou no emprego",
+          "Medo de não conseguir sem saber programar",
+          "Não tenho certeza se o modelo de apps funciona pra mim"
+        ]));
+        break;
+      case 10:
+        panel.appendChild(question("Qual é a sua meta de renda recorrente nos próximos 6 meses?"));
+        panel.appendChild(optionList("meta_renda", [
+          "R$1k a R$3k por mês", "R$3k a R$7k por mês", "R$7k a R$15k por mês",
+          "R$15k a R$30k por mês", "Acima de R$30k por mês"
+        ]));
+        break;
+      case 11: {
+        var wrap = el("div");
+        wrap.style.textAlign = "center";
+        var h = el("h1", null, "Comprometimento");
+        h.style.fontSize = "24px"; h.style.fontWeight = "700"; h.style.margin = "0";
+        wrap.appendChild(h);
+        var p = el("p", null, "Na mentoria, você vai aprender a construir 3 fontes de renda recorrente, sem gastar com anúncios, inclusive em dólar.\n\nEu trabalho com quem quer resultado de verdade.\n\nIsso significa comprometimento, disciplina e execução.\n\nSe você está disposto a isso, vamos juntos.");
+        p.style.cssText = "margin:20px auto 0;max-width:480px;white-space:pre-line;font-size:16px;line-height:1.8;color:rgba(255,255,255,0.8);";
+        wrap.appendChild(p);
+        wrap.appendChild(goldButton("Entendo, quero continuar →", false, function () { go(12); }));
+        panel.appendChild(wrap);
+        break;
+      }
+      case 12:
+        panel.appendChild(question("Você está disposto a comprometer tempo real para executar o método?"));
+        panel.appendChild(optionList("comprometimento", [
+          "Sim. Estou pronto para executar.",
+          "Preciso entender melhor antes de confirmar",
+          "Ainda não tenho certeza"
+        ]));
+        break;
+      case 13: {
+        panel.appendChild(question("Tem algo que você quer me dizer antes de eu analisar sua aplicação?", "Conta o que quiser. Isso ajuda eu entender melhor o seu momento."));
+        var ta = document.createElement("textarea");
+        ta.placeholder = "Fala aqui...";
+        ta.value = a.mensagem_final;
+        ta.oninput = function () { set("mensagem_final", ta.value); };
+        panel.appendChild(ta);
+
+        var invest = el("section", "invest");
+        invest.setAttribute("aria-label", "Investimento e compromisso");
+        invest.appendChild(el("h2", null, "Investimento na mentoria"));
+        invest.appendChild(el("p", "price", PRICE));
+        invest.appendChild(el("p", "cond", "Em até " + INSTALLMENTS + "x ou no Pix."));
+        invest.appendChild(el("p", "note", "Aperte o botão Confirmar apenas se estiver de acordo com esse investimento e disposto a se empenhar para colocar o que será ensinado em prática, buscando resultados o mais rápido possível."));
+        invest.appendChild(consentCard());
+        panel.appendChild(invest);
+
+        var row = el("div", "btnrow");
+        var b = el("button", "gold large");
+        b.id = "confirm";
+        b.type = "button";
+        b.disabled = !state.accepted || state.sending;
+        if (state.sending) {
+          b.appendChild(el("span", "spinner"));
+          b.appendChild(document.createTextNode("Enviando..."));
+        } else {
+          b.textContent = "Confirmar aplicação →";
+        }
+        b.onclick = submit;
+        row.appendChild(b);
+        panel.appendChild(row);
+        break;
+      }
+    }
+    if (state.erro) {
+      panel.appendChild(el("div", "erro", "Erro ao enviar. Tente novamente."));
+    }
+  }
+
+  function render() {
+    setBg();
+    if (state.done) {
+      welcome.classList.add("hidden");
+      formEl.classList.add("hidden");
+      doneEl.classList.remove("hidden");
+      return;
+    }
+    doneEl.classList.add("hidden");
+    if (state.step === 0) {
+      welcome.classList.remove("hidden");
+      formEl.classList.add("hidden");
+      return;
+    }
+    welcome.classList.add("hidden");
+    formEl.classList.remove("hidden");
+    bar.style.width = Math.min(100, Math.max(0, (state.step / TOTAL) * 100)) + "%";
+    panel.innerHTML = "";
+    buildStep();
+  }
+
+  document.getElementById("start").onclick = function () { go(1); };
+  document.getElementById("back").onclick = function () { go(state.step - 1); };
+
+  render();
+})();
+</script>
+</body>
+</html>
